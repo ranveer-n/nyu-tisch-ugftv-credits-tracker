@@ -1,0 +1,1542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>🎬 NYU Tisch UGFTV – Credits Tracker</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    /* Stack Edit + X vertically, aligned to the right */
+    td.actions-cell {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-end;
+      gap: 4px;
+      padding-right: 6px;
+    }
+    :root {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #292b2d;
+      background: #ede9fe;
+    }
+    body {
+        margin: 0;
+        padding: 0;
+        background: linear-gradient(
+            135deg,
+            #fdf7ff 0%,
+            rgb(243, 232, 255) 40%,
+            #ead2ff 100%
+        );
+        min-height: 100vh;
+    }
+    .app {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 28px 16px 40px;
+    }
+    h1 {
+      margin-top: 0;
+      font-size: 2rem;
+      margin-bottom: 0.25rem;
+      color: #020617;
+    }
+    .subtitle {
+      color: #4b5563;
+      margin-bottom: 1.75rem;
+      font-size: 0.95rem;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 2.1fr) minmax(0, 1.7fr);
+      gap: 18px;
+    }
+
+    @media (max-width: 900px) {
+      .layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: 16px;
+      box-shadow:
+        0 18px 40px rgba(15, 23, 42, 0.12),
+        0 0 0 1px rgba(148, 163, 184, 0.26);
+      padding: 16px 18px 18px;
+      backdrop-filter: blur(10px);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 650;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .card-title::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #6366f1, #ec4899);
+      box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.3);
+    }
+
+    .pill {
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-size: 0.75rem;
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .pill::before {
+      content: "●";
+      font-size: 0.5rem;
+    }
+
+    label {
+      font-size: 0.8rem;
+      color: #4b5563;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    select {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid #d1d5db;
+      font-size: 0.85rem;
+      box-sizing: border-box;
+      background: #f9fafb;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease, transform 0.05s ease;
+    }
+    input:focus,
+    select:focus {
+      outline: none;
+      border-color: #6366f1;
+      box-shadow: 0 0 0 1px rgba(129, 140, 248, 0.35);
+      background: #ffffff;
+      transform: translateY(-0.5px);
+    }
+
+    /* Form layout: 2 per row */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 12px;
+      margin-bottom: 10px;
+    }
+
+    @media (max-width: 700px) {
+      .form-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .button-row {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    button {
+      border-radius: 999px;
+      border: none;
+      padding: 8px 14px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.12s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #6366f1, #ec4899);
+      color: white;
+      box-shadow: 0 10px 20px rgba(129, 140, 248, 0.4);
+    }
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 28px rgba(129, 140, 248, 0.55);
+    }
+    .btn-ghost {
+      background: rgba(248, 250, 252, 0.9);
+      color: #4b5563;
+      border: 1px solid #e5e7eb;
+    }
+    .btn-ghost:hover {
+      background: #e5e7eb;
+      transform: translateY(-0.5px);
+    }
+
+    /* SUMMARY GRID */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 14px;
+    }
+
+    .summary-block {
+      border-radius: 14px;
+      border: 1px solid #e5e7eb;
+      padding: 12px 14px;
+      background: linear-gradient(135deg, #f9fafb, #eef2ff);
+      font-size: 0.82rem;
+      line-height: 1.5;
+    }
+
+    .summary-block:nth-child(1) {
+      background: linear-gradient(135deg, #fefce8, #fffbeb);
+    }
+
+    .summary-block:nth-child(2) {
+      background: linear-gradient(135deg, #ede9ff, #ccd6fe);
+    }
+
+    .summary-block:nth-child(3) {
+      background: linear-gradient(135deg, #fff6ea, #ffe9b4);
+    }
+
+    .summary-block:nth-child(4) {
+      background: linear-gradient(135deg, #e7feff, #c6f9ff);
+    }
+
+    .summary-header {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 600;
+      margin-bottom: 6px;
+      font-size: 0.82rem;
+    }
+
+    .summary-main {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .summary-main strong {
+      font-size: 1.25rem;
+    }
+
+    .summary-block:nth-child(1) .summary-main strong {
+      font-size: 1.9rem !important;
+    }
+    .summary-main span {
+      color: #6b7280;
+      font-size: 0.78rem;
+    }
+
+    .status-pill {
+      border-radius: 999px;
+      padding: 4px 9px;
+      font-size: 0.72rem;
+      font-weight: 500;
+    }
+    .status-ok {
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #bbf7d0;
+    }
+    .status-warn {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fde68a;
+    }
+
+    .sub-req-list {
+      margin-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .sub-req-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 0.76rem;
+      color: #4b5563;
+      padding: 5px 8px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.6);
+    }
+
+    .sub-req-item span:last-child {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sub-req-item:hover {
+      background: rgba(219, 234, 254, 0.75);
+    }
+
+    /* Courses table */
+    .course-table-wrapper {
+      border-radius: 12px;
+      border: 1px solid #e5e7eb;
+      background: #f9fafb;
+      overflow: hidden;
+      max-height: none;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8rem;
+    }
+    thead {
+      background: #e5e7eb;
+      z-index: 1;
+    }
+    th, td {
+      padding: 7px 8px;
+      border-bottom: 1px solid #e5e7eb;
+      text-align: left;
+    }
+    th {
+      font-weight: 600;
+      color: #4b5563;
+      font-size: 0.75rem;
+    }
+    tbody tr:nth-child(even) {
+      background: #f3f4f6;
+    }
+
+    thead tr:first-child th:first-child {
+      border-top-left-radius: 12px;
+    }
+    thead tr:first-child th:last-child {
+      border-top-right-radius: 12px;
+    }
+
+    th:nth-child(3), td:nth-child(3) {
+      width: 18%;
+    }
+    th:nth-child(5), td:nth-child(5) {
+      width: 10%;
+    }
+
+    .col-semester {
+      white-space: nowrap;
+    }
+
+    .tag {
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-size: 0.68rem;
+      border: 1px solid #e5e7eb;
+      background: #ffffff;
+      white-space: nowrap;
+      font-weight: 500;
+    }
+
+    .tag-film {
+      background: #ede9ff;
+      border-color: #c4b5fd;
+      color: #5b21b6;
+    }
+    .tag-gen {
+      background: #fffbeb;
+      border-color: #fde68a;
+      color: #92400e;
+    }
+    .tag-elec {
+      background: #ecfeff;
+      border-color: #a5f3fc;
+      color: #0e7490;
+    }
+
+    .small-text {
+      font-size: 0.75rem;
+      color: #6b7280;
+    }
+
+    .danger-text {
+      color: #b91c1c;
+    }
+
+    .flex-between {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Semester pills */
+    .semester-pill {
+      border-radius: 999px;
+      padding: 2px 7px;
+      font-size: 0.68rem;
+      font-weight: 500;
+      border: 1px solid transparent;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #e5e7eb;
+      color: #374151;
+    }
+    .semester-pill::before {
+      content: "●";
+      font-size: 0.55rem;
+    }
+    .sem-y1 {
+      background: #dcfce7;
+      border-color: #bbf7d0;
+      color: #166534;
+    }
+    .sem-y2 {
+      background: #dbeafe;
+      border-color: #bfdbfe;
+      color: #1d4ed8;
+    }
+    .sem-y3 {
+      background: #ffedd5;
+      border-color: #fed7aa;
+      color: #c2410c;
+    }
+    .sem-y4 {
+      background: #fee2e2;
+      border-color: #fecaca;
+      color: #b91c1c;
+    }
+    .sem-other {
+      background: #f3f4f6;
+      border-color: #e5e7eb;
+      color: #4b5563;
+    }
+
+    .sem-y1.sem-fall { background:#166534; color:#dcfce7; border-color:#dcfce7; }
+    .sem-y1.sem-spring { background:#dcfce7; color:#166534; border-color:#bbf7d0; }
+
+    .sem-y2.sem-fall { background:#1d4ed8; color:#dbeafe; border-color:#dbeafe; }
+    .sem-y2.sem-spring { background:#dbeafe; color:#1d4ed8; border-color:#bfdbfe; }
+
+    .sem-y3.sem-fall { background:#c2410c; color:#ffedd5; border-color:#ffedd5; }
+    .sem-y3.sem-spring { background:#ffedd5; color:#c2410c; border-color:#fed7aa; }
+
+    .sem-y4.sem-fall { background:#b91c1c; color:#fee2e2; border-color:#fee2e2; }
+    .sem-y4.sem-spring { background:#fee2e2; color:#b91c1c; border-color:#fecaca; }
+
+    /* AREA TOGGLE BUTTONS */
+    .area-toggle-group {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 13px;
+    }
+
+    .area-toggle-btn {
+      flex: initial;
+      border-radius: 999px;
+      padding-inline: 14px;
+      padding-block: 4px;
+      min-width: auto;
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-weight: 500;
+      font-size: 0.9rem;
+      border: 1px solid #d1d5db;
+      background: #f3f4f6;
+      color: #6b7280;
+      cursor: pointer;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      white-space: nowrap;
+      transition:
+        transform 0.08s ease,
+        box-shadow 0.08s ease,
+        background 0.12s ease,
+        color 0.12s ease,
+        border-color 0.12s ease;
+    }
+    .area-toggle-btn:hover {
+      transform: translateY(-0.5px);
+      box-shadow: 0 4px 8px rgba(15,23,42,0.15);
+    }
+
+    .area-toggle-btn.area-film.active {
+      background: #ede9ff;
+      color: #5b21b6;
+      border-color: #c4b5fd;
+      box-shadow:
+        0 0 0 2px rgba(196, 181, 253, 0.9),
+        0 0 12px rgba(196, 181, 253, 0.7);
+    }
+
+    .area-toggle-btn.area-gen.active {
+      background: #fffbeb;
+      color: #92400e;
+      border-color: #fde68a;
+      box-shadow:
+        0 0 0 2px rgba(253, 230, 138, 0.9),
+        0 0 12px rgba(253, 230, 138, 0.7);
+    }
+
+    .area-toggle-btn.area-elec.active {
+      background: #ecfeff;
+      color: #0e7490;
+      border-color: #a5f3fc;
+      box-shadow:
+        0 0 0 2px rgba(165, 243, 252, 0.9),
+        0 0 12px rgba(165, 243, 252, 0.7);
+    }
+
+    .area-toggle-btn:active {
+      transform: translateY(0);
+      box-shadow: 0 1px 3px rgba(15,23,42,0.25) inset;
+    }
+
+    .area-toggle-btn:focus-visible {
+      outline: 2px solid #4f46e5;
+      outline-offset: 2px;
+    }
+
+    .footer {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 16px 20px;
+      text-align: right;
+      font-size: 0.75rem;
+      color: #4b5563;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <h1>🎬 NYU Tisch UGFTV – Credits Tracker</h1>
+    <p class="subtitle">
+      Track your courses by semester, color-coded by requirement area, and see your progress toward graduation at a glance.
+    </p>
+
+    <div class="layout">
+      <!-- LEFT: ADD COURSE + COURSE LIST -->
+      <div>
+        <div class="card" id="add-course-card">
+          <div class="card-header">
+            <div class="card-title">Add / Edit Course</div>
+            <span class="pill">4-year plan snapshot</span>
+          </div>
+
+          <!-- Row 1: Course name + Credits -->
+          <div class="form-grid">
+            <div>
+              <label for="courseName">Course name</label>
+              <input id="courseName" type="text" placeholder="e.g. Sight & Sound: Filmmaking" />
+            </div>
+            <div>
+              <label for="courseCredits">Credits</label>
+              <input id="courseCredits" type="number" min="0" step="0.5" placeholder="4" />
+            </div>
+
+            <!-- Row 2: Area + Subcategory -->
+            <div>
+              <label>Area</label>
+              <div class="area-toggle-group" id="area-toggle-group">
+                <button type="button"
+                        class="area-toggle-btn area-film"
+                        data-area="filmTv">
+                  Film/TV
+                </button>
+                <button type="button"
+                        class="area-toggle-btn area-gen"
+                        data-area="genEd">
+                  Gen Ed
+                </button>
+                <button type="button"
+                        class="area-toggle-btn area-elec"
+                        data-area="elective">
+                  Elective
+                </button>
+              </div>
+              <!-- hidden select still used for logic -->
+              <select id="area" style="display:none;">
+                <option value="">Select area…</option>
+                <option value="filmTv">Area 1 – Film/TV</option>
+                <option value="genEd">Area 2 – General Education</option>
+                <option value="elective">Area 3 – Electives</option>
+              </select>
+            </div>
+            <div>
+              <label for="subarea">Subcategory*</label>
+              <select id="subarea">
+                <option value="">Select subcategory…</option>
+              </select>
+            </div>
+
+            <!-- Row 3: Semester + Status -->
+            <div>
+              <label for="semester">Semester</label>
+              <select id="semester">
+                <option value="Freshman - Fall">Freshman – Fall</option>
+                <option value="Freshman - Spring">Freshman – Spring</option>
+                <option value="Sophomore - Fall">Sophomore – Fall</option>
+                <option value="Sophomore - Spring">Sophomore – Spring</option>
+                <option value="Junior - Fall">Junior – Fall</option>
+                <option value="Junior - Spring">Junior – Spring</option>
+                <option value="Senior - Fall">Senior – Fall</option>
+                <option value="Senior - Spring">Senior – Spring</option>
+                <option value="Other">Other / Summer</option>
+              </select>
+            </div>
+            <div>
+              <label for="status">Status</label>
+              <select id="status">
+                <option value="completed">Completed</option>
+                <option value="in-progress">In progress</option>
+                <option value="planned">Planned</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Buttons -->
+          <div class="button-row">
+            <button class="btn-ghost" type="button" id="clear-form">Clear</button>
+            <button class="btn-primary" type="button" id="save-course">
+              <span id="save-label">Add course</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top: 14px;">
+          <div class="card-header">
+            <div class="card-title">Your courses</div>
+            <span class="small-text" id="course-count-label"></span>
+          </div>
+          <div class="course-table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Course</th>
+                  <th>Cr</th>
+                  <th>Semester</th>
+                  <th>Area</th>
+                  <th>Sub</th>
+                  <th>Status</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="course-table-body">
+                <!-- rows injected by JS -->
+              </tbody>
+            </table>
+          </div>
+          <div class="button-row" style="justify-content: space-between; margin-top: 8px;">
+            <span class="small-text danger-text" id="storage-warning" style="display:none;">
+              Could not save to browser storage. Data will not persist after refresh.
+            </span>
+            <button class="btn-ghost" type="button" id="reset-all">
+              Reset all data
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: SUMMARY -->
+      <div>
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Overall progress</div>
+          </div>
+          <div class="summary-grid">
+            <div class="summary-block">
+              <div class="summary-header">
+                <span>Total credits</span>
+                <span class="small-text">Goal: 128</span>
+              </div>
+              <div class="summary-main">
+                <strong id="overall-credits">0</strong>
+                <span id="overall-remaining">0 remaining</span>
+              </div>
+            </div>
+            <div class="summary-block">
+              <div class="summary-header">
+                <span>Area 1 – Film/TV</span>
+                <span class="small-text">Req: 54 credits</span>
+              </div>
+              <div class="flex-between" style="margin-bottom: 4px;">
+                <div class="summary-main">
+                  <strong id="area1-credits">0</strong>
+                  <span id="area1-remaining">0 remaining</span>
+                </div>
+                <div id="area1-status-pill" class="status-pill status-warn">In progress</div>
+              </div>
+              <div class="sub-req-list" id="area1-subreq"></div>
+            </div>
+            <div class="summary-block">
+              <div class="summary-header">
+                <span>Area 2 – General Education</span>
+                <span class="small-text">Req: 44 credits</span>
+              </div>
+              <div class="flex-between" style="margin-bottom: 4px;">
+                <div class="summary-main">
+                  <strong id="area2-credits">0</strong>
+                  <span id="area2-remaining">0 remaining</span>
+                </div>
+                <div id="area2-status-pill" class="status-pill status-warn">In progress</div>
+              </div>
+              <div class="sub-req-list" id="area2-subreq"></div>
+            </div>
+            <div class="summary-block">
+              <div class="summary-header">
+                <span>Area 3 – Electives</span>
+                <span class="small-text">Req: 30 credits</span>
+              </div>
+              <div class="flex-between" style="margin-bottom: 4px;">
+                <div class="summary-main">
+                  <strong id="area3-credits">0</strong>
+                  <span id="area3-remaining">0 remaining</span>
+                </div>
+                <div id="area3-status-pill" class="status-pill status-warn">In progress</div>
+              </div>
+              <p class="small-text" style="margin-top: 10px; margin-bottom: 0;">
+                *Not sure if a course counts as an elective, humanity, or science? Check out the
+                <a href="https://docs.google.com/spreadsheets/d/1dldy97o3UlsU3EoLLYE9k1pI6uxMm8BlOTyl__nnxX4/edit?usp=sharing" target="_blank" style="text-decoration: underline;">course allocation spreadsheet</a> from the <a href="https://sites.google.com/nyu.edu/ugftvadvisingsite/degree-requirements-fmtv-course-descriptions-and-gen-eds?authuser=0" target="_blank" style="text-decoration: underline;">UGFTV Advising Site</a>.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top: 14px;">
+          <div class="card-header">
+            <div class="card-title">How this works</div>
+          </div>
+          <ul class="small-text" style="padding-left: 18px; margin-top: 4px; line-height: 1.6;">
+            <li>Add every course you’ve taken, are taking, or plan to take.</li>
+            <li>Choose the Area (purple = Film/TV, orange = Gen Ed, teal = Electives) and Subcategory.</li>
+            <li>The tracker sums credits and checks requirements for:
+              <ul style="margin-top: 4px; padding-left: 16px;">
+                <li>Film/TV (54 credits + sub-requirements)</li>
+                <li>General Education (44 credits + sub-requirements)</li>
+                <li>Electives (30 credits)</li>
+              </ul>
+            </li>
+            <li>
+              After you’ve met the Humanities (2 courses) and Social Sciences / Sciences (2 courses) requirements,
+              extra Hum or SS/Sci courses first fill the “Your choice (Hum / SS / Sci)” bar (up to 5 courses).
+              Once that bar is full, any additional Gen Eds are treated as Electives — their Area pill
+              in the table will switch to the teal <strong>Elective</strong> tag.
+            </li>
+            <li>
+              Similarly, once you’ve met your overall Film/TV credit requirement, some later Film/TV courses
+              may also be counted as Electives; those will also show the teal <strong>Elective</strong> pill
+              even if you originally added them as Film/TV.
+            </li>
+            <li>Your data is stored locally in this browser via <code>localStorage</code>.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    © 2025 Ranveer Nalwa
+  </div>
+
+  <script>
+    // ------------------ CONSTANT REQUIREMENTS ------------------
+    const REQUIREMENTS = {
+      overall: 128,
+      areas: {
+        filmTv: {
+          label: "Area 1 – Film/TV",
+          minCredits: 54,
+          sub: {
+            historyCrit: {
+              label: "History & Criticism",
+              minCourses: 3,
+              minCredits: 9
+            },
+            coreProd: {
+              label: "Core Production",
+              minCourses: 4,
+              minCredits: 20
+            },
+            safety: {
+              label: "Production Safety",
+              minCourses: 1,
+              minCredits: 1
+            },
+            craft: {
+              label: "Craft",
+              minCourses: 1
+            },
+            screenwriting: {
+              label: "Screenwriting",
+              minCourses: 3,
+              minCredits: 12
+            }
+          }
+        },
+        genEd: {
+          label: "Area 2 – General Education",
+          minCredits: 44,
+          sub: {
+            expository: {
+              label: "Expository Writing",
+              minCourses: 2,
+              minCredits: 8
+            },
+            humanities: {
+              label: "Humanities",
+              minCourses: 2,
+              minCredits: 8
+            },
+            socialSciSci: {
+              label: "Social Sciences / Sciences",
+              minCourses: 2,
+              minCredits: 8
+            },
+            openGenEd: {
+              label: "Your choice (Hum / SS / Sci)",
+              minCourses: 5,
+              minCredits: 20
+            }
+          }
+        },
+        elective: {
+          label: "Area 3 – Electives",
+          minCredits: 30
+        }
+      }
+    };
+
+    const SUBAREAS_BY_AREA = {
+      filmTv: [
+        { value: "historyCrit", label: "History & Criticism" },
+        { value: "coreProd", label: "Core Production" },
+        { value: "safety", label: "Production Safety" },
+        { value: "craft", label: "Craft" },
+        { value: "craft", label: "Colloquia" },
+        { value: "screenwriting", label: "Screenwriting" }
+      ],
+      genEd: [
+        { value: "expository", label: "Expository Writing" },
+        { value: "humanities", label: "Humanities" },
+        { value: "socialSciSci", label: "Social Sciences / Sciences" }
+      ],
+      elective: [
+        { value: "generalElective", label: "General Elective" }
+      ]
+    };
+
+    // ------------------ STATE ------------------
+    let courses = [];
+    let editingId = null;
+    let storageAvailable = true;
+
+    const STORAGE_KEY = "credit-tracker-courses-v1";
+
+    // ------------------ DOM ELEMENTS ------------------
+    const courseNameEl = document.getElementById("courseName");
+    const courseCreditsEl = document.getElementById("courseCredits");
+    const semesterEl = document.getElementById("semester");
+    const statusEl = document.getElementById("status");
+    const areaEl = document.getElementById("area");
+    const subareaEl = document.getElementById("subarea");
+    const saveBtn = document.getElementById("save-course");
+    const saveLabelEl = document.getElementById("save-label");
+    const clearFormBtn = document.getElementById("clear-form");
+    const resetAllBtn = document.getElementById("reset-all");
+    const courseTableBody = document.getElementById("course-table-body");
+    const courseCountLabel = document.getElementById("course-count-label");
+    const storageWarning = document.getElementById("storage-warning");
+
+    const areaToggleGroup = document.getElementById("area-toggle-group");
+    const areaToggleButtons = areaToggleGroup.querySelectorAll(".area-toggle-btn");
+
+    // SUMMARY ELEMENTS
+    const overallCreditsEl = document.getElementById("overall-credits");
+    const overallRemainingEl = document.getElementById("overall-remaining");
+    const area1CreditsEl = document.getElementById("area1-credits");
+    const area1RemainingEl = document.getElementById("area1-remaining");
+    const area2CreditsEl = document.getElementById("area2-credits");
+    const area2RemainingEl = document.getElementById("area2-remaining");
+    const area3CreditsEl = document.getElementById("area3-credits");
+    const area3RemainingEl = document.getElementById("area3-remaining");
+    const area1StatusPill = document.getElementById("area1-status-pill");
+    const area2StatusPill = document.getElementById("area2-status-pill");
+    const area3StatusPill = document.getElementById("area3-status-pill");
+    const area1SubreqEl = document.getElementById("area1-subreq");
+    const area2SubreqEl = document.getElementById("area2-subreq");
+
+    // ------------------ STORAGE HELPERS ------------------
+    function loadFromStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return [];
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed)) return [];
+        return parsed;
+      } catch (e) {
+        storageAvailable = false;
+        storageWarning.style.display = "inline";
+        return [];
+      }
+    }
+
+    function saveToStorage() {
+      if (!storageAvailable) return;
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(courses));
+      } catch (e) {
+        storageAvailable = false;
+        storageWarning.style.display = "inline";
+      }
+    }
+
+    // ------------------ FORM / UI HELPERS ------------------
+    function resetForm() {
+      editingId = null;
+      courseNameEl.value = "";
+      courseCreditsEl.value = "";
+      saveLabelEl.textContent = "Add course";
+    }
+
+    function clearFormAll() {
+      editingId = null;
+      courseNameEl.value = "";
+      courseCreditsEl.value = "";
+      semesterEl.value = "Freshman - Fall";
+      statusEl.value = "completed";
+      setAreaSelection("");
+      subareaEl.innerHTML = "";
+      const defaultOpt = document.createElement("option");
+      defaultOpt.value = "";
+      defaultOpt.textContent = "Select subcategory…";
+      subareaEl.appendChild(defaultOpt);
+      saveLabelEl.textContent = "Add course";
+    }
+
+    function populateSubareas() {
+      const area = areaEl.value;
+      const previous = subareaEl.value;
+      subareaEl.innerHTML = "";
+      const defaultOpt = document.createElement("option");
+      defaultOpt.value = "";
+      defaultOpt.textContent = "Select subcategory…";
+      subareaEl.appendChild(defaultOpt);
+
+      if (!area || !SUBAREAS_BY_AREA[area]) return;
+
+      SUBAREAS_BY_AREA[area].forEach(sa => {
+        const opt = document.createElement("option");
+        opt.value = sa.value;
+        opt.textContent = sa.label;
+        subareaEl.appendChild(opt);
+      });
+
+      if (previous) {
+        subareaEl.value = previous;
+      }
+    }
+
+    function setAreaSelection(area) {
+      areaEl.value = area || "";
+      areaToggleButtons.forEach(btn => {
+        if (btn.dataset.area === area) {
+          btn.classList.add("active");
+        } else {
+          btn.classList.remove("active");
+        }
+      });
+      populateSubareas();
+    }
+
+    // ------------------ STATS (no overflow logic here now) ------------------
+    function calculateStats() {
+      const totals = {
+        overallCredits: 0,
+        filmTvCredits: 0,
+        genEdCredits: 0,
+        electiveCredits: 0,
+        sub: {
+          filmTv: {},
+          genEd: {}
+        }
+      };
+
+      courses.forEach(c => {
+        const credits = Number(c.credits) || 0;
+        totals.overallCredits += credits;
+
+        if (c.area === "filmTv") {
+          totals.filmTvCredits += credits;
+          totals.sub.filmTv[c.subarea] =
+            totals.sub.filmTv[c.subarea] || { courses: 0, credits: 0 };
+          totals.sub.filmTv[c.subarea].courses += 1;
+          totals.sub.filmTv[c.subarea].credits += credits;
+        } else if (c.area === "genEd") {
+          totals.genEdCredits += credits;
+          totals.sub.genEd[c.subarea] =
+            totals.sub.genEd[c.subarea] || { courses: 0, credits: 0 };
+          totals.sub.genEd[c.subarea].courses += 1;
+          totals.sub.genEd[c.subarea].credits += credits;
+        } else if (c.area === "elective") {
+          totals.electiveCredits += credits;
+        }
+      });
+
+      return totals;
+    }
+
+    function requirementMet(subReqDef, actual) {
+      if (!subReqDef) return { met: false, reasons: [] };
+      const reasons = [];
+      let met = true;
+
+      const count = actual ? actual.courses : 0;
+      const credits = actual ? actual.credits : 0;
+
+      if (subReqDef.minCourses != null) {
+        if (count < subReqDef.minCourses) {
+          met = false;
+          reasons.push(`needs ${subReqDef.minCourses - count} more course(s)`);
+        }
+      }
+      if (subReqDef.minCredits != null) {
+        if (credits < subReqDef.minCredits) {
+          met = false;
+          reasons.push(`${subReqDef.minCredits - credits} more credits`);
+        }
+      }
+
+      return { met, reasons, count, credits };
+    }
+
+    // ------------------ REALLOCATION LOGIC (Gen Ed + Film overflow) ------------------
+    function semesterOrderValue(sem) {
+      const mapBase = {
+        "Freshman - Fall": 10,
+        "Freshman - Spring": 20,
+        "Sophomore - Fall": 30,
+        "Sophomore - Spring": 40,
+        "Junior - Fall": 50,
+        "Junior - Spring": 60,
+        "Senior - Fall": 70,
+        "Senior - Spring": 80,
+        "Other": 90
+      };
+      return mapBase[sem] ?? 999;
+    }
+
+    function reallocateGenEdAndElectives() {
+      // Reset all courses to their original area/subarea
+      courses.forEach(c => {
+        if (c.originArea) {
+          c.area = c.originArea;
+          c.subarea = c.originSubarea;
+        }
+      });
+
+      // ---------- Gen Ed: Hum/SS/Sci -> Your choice -> Elective ----------
+      const genEdOrigin = courses
+        .filter(c => c.originArea === "genEd")
+        .sort((a, b) => {
+          const sa = semesterOrderValue(a.semester);
+          const sb = semesterOrderValue(b.semester);
+          if (sa !== sb) return sa - sb;
+          if (a.id && b.id) return a.id.localeCompare(b.id);
+          return 0;
+        });
+
+      let humBase = 0;   // first 2 Hum stay "Humanities"
+      let ssBase = 0;    // first 2 SS/Sci stay "Social Sciences / Sciences"
+      let openCount = 0; // first 5 "Your choice"
+
+      genEdOrigin.forEach(c => {
+        const origSub = c.originSubarea;
+
+        // Default – if we don't touch it, it stays in its origin Gen Ed bucket
+        c.area = "genEd";
+        c.subarea = origSub;
+
+        if (origSub === "expository") {
+          // Always stays Expository
+          return;
+        }
+
+        if (origSub === "humanities") {
+          if (humBase < 2) {
+            humBase++;
+            return; // stays Humanities
+          }
+          if (openCount < 5) {
+            c.subarea = "openGenEd"; // fills Your choice
+            openCount++;
+            return;
+          }
+          // Beyond Your choice capacity → Elective
+          c.area = "elective";
+          c.subarea = "generalElective";
+          return;
+        }
+
+        if (origSub === "socialSciSci") {
+          if (ssBase < 2) {
+            ssBase++;
+            return; // stays SS/Sci
+          }
+          if (openCount < 5) {
+            c.subarea = "openGenEd"; // fills Your choice
+            openCount++;
+            return;
+          }
+          // Beyond Your choice capacity → Elective
+          c.area = "elective";
+          c.subarea = "generalElective";
+          return;
+        }
+
+        if (origSub === "openGenEd") {
+          // User explicitly set "Your choice"
+          if (openCount < 5) {
+            c.subarea = "openGenEd";
+            openCount++;
+            return;
+          }
+          // Extra Your-choice courses become Electives
+          c.area = "elective";
+          c.subarea = "generalElective";
+          return;
+        }
+      });
+
+      // ---------- Film/TV: overflow Film/TV credits → Elective ----------
+      const filmOrigin = courses
+        .filter(c => c.originArea === "filmTv")
+        .sort((a, b) => {
+          const sa = semesterOrderValue(a.semester);
+          const sb = semesterOrderValue(b.semester);
+          if (sa !== sb) return sa - sb;
+          if (a.id && b.id) return a.id.localeCompare(b.id);
+          return 0;
+        });
+
+      const filmMaxCredits = REQUIREMENTS.areas.filmTv.minCredits; // 54
+      let filmUsed = 0;
+
+      filmOrigin.forEach(c => {
+        const cr = Number(c.credits) || 0;
+
+        // Try to keep as Film/TV as long as we don't exceed the Film requirement
+        if (filmUsed + cr <= filmMaxCredits) {
+          filmUsed += cr;
+          c.area = "filmTv";
+          c.subarea = c.originSubarea;
+        } else {
+          // This course is treated as Elective (shows Elective pill in table)
+          c.area = "elective";
+          c.subarea = "generalElective";
+        }
+      });
+    }
+
+    // ------------------ RENDER ------------------
+    function renderSummary() {
+      const stats = calculateStats();
+
+      // Overall
+      overallCreditsEl.textContent =
+        stats.overallCredits.toFixed(1).replace(/\.0$/, "");
+      const remainingOverall =
+        Math.max(0, REQUIREMENTS.overall - stats.overallCredits);
+      overallRemainingEl.textContent =
+        `${remainingOverall.toFixed(1).replace(/\.0$/, "")} remaining`;
+
+      // Area 1 – Film/TV
+      const a1 = REQUIREMENTS.areas.filmTv;
+      area1CreditsEl.textContent =
+        stats.filmTvCredits.toFixed(1).replace(/\.0$/, "");
+      const remainingA1 =
+        Math.max(0, a1.minCredits - stats.filmTvCredits);
+      area1RemainingEl.textContent =
+        `${remainingA1.toFixed(1).replace(/\.0$/, "")} remaining`;
+
+      area1SubreqEl.innerHTML = "";
+      let a1AllSubMet = true;
+
+      Object.entries(a1.sub).forEach(([key, def]) => {
+        const actual = stats.sub.filmTv[key] || { courses: 0, credits: 0 };
+        const { met, reasons, count, credits } = requirementMet(def, actual);
+
+        if (!met) a1AllSubMet = false;
+
+        const row = document.createElement("div");
+        row.className = "sub-req-item";
+
+        const labelSpan = document.createElement("span");
+        labelSpan.textContent = def.label;
+
+        const valueSpan = document.createElement("span");
+        valueSpan.textContent =
+          `${count}/${def.minCourses ?? "-"} courses, ` +
+          `${credits.toFixed(1).replace(/\.0$/, "")}/${def.minCredits ?? "-"} credits`;
+
+        if (met) {
+          valueSpan.style.color = "#15803d";
+        } else if (reasons.length) {
+          valueSpan.title = reasons.join("; ");
+          valueSpan.style.color = "#92400e";
+        }
+
+        row.appendChild(labelSpan);
+        row.appendChild(valueSpan);
+        area1SubreqEl.appendChild(row);
+      });
+
+      const a1CreditsMet = stats.filmTvCredits >= a1.minCredits;
+      if (a1CreditsMet && a1AllSubMet) {
+        area1StatusPill.textContent = "Requirement met";
+        area1StatusPill.classList.remove("status-warn");
+        area1StatusPill.classList.add("status-ok");
+      } else {
+        area1StatusPill.textContent = "In progress";
+        area1StatusPill.classList.remove("status-ok");
+        area1StatusPill.classList.add("status-warn");
+      }
+
+      // Area 2 – Gen Ed
+      const a2 = REQUIREMENTS.areas.genEd;
+      area2CreditsEl.textContent =
+        stats.genEdCredits.toFixed(1).replace(/\.0$/, "");
+      const remainingA2 =
+        Math.max(0, a2.minCredits - stats.genEdCredits);
+      area2RemainingEl.textContent =
+        `${remainingA2.toFixed(1).replace(/\.0$/, "")} remaining`;
+
+      area2SubreqEl.innerHTML = "";
+      let a2AllSubMet = true;
+
+      Object.entries(a2.sub).forEach(([key, def]) => {
+        const actual = stats.sub.genEd[key] || { courses: 0, credits: 0 };
+        const { met, reasons, count, credits } = requirementMet(def, actual);
+
+        if (!met) a2AllSubMet = false;
+
+        const row = document.createElement("div");
+        row.className = "sub-req-item";
+
+        const labelSpan = document.createElement("span");
+        labelSpan.textContent = def.label;
+
+        const valueSpan = document.createElement("span");
+        valueSpan.textContent =
+          `${count}/${def.minCourses ?? "-"} courses, ` +
+          `${credits.toFixed(1).replace(/\.0$/, "")}/${def.minCredits ?? "-"} credits`;
+
+        if (met) {
+          valueSpan.style.color = "#15803d";
+        } else if (reasons.length) {
+          valueSpan.title = reasons.join("; ");
+          valueSpan.style.color = "#92400e";
+        }
+
+        row.appendChild(labelSpan);
+        row.appendChild(valueSpan);
+        area2SubreqEl.appendChild(row);
+      });
+
+      const a2CreditsMet = stats.genEdCredits >= a2.minCredits;
+      if (a2CreditsMet && a2AllSubMet) {
+        area2StatusPill.textContent = "Requirement met";
+        area2StatusPill.classList.remove("status-warn");
+        area2StatusPill.classList.add("status-ok");
+      } else {
+        area2StatusPill.textContent = "In progress";
+        area2StatusPill.classList.remove("status-ok");
+        area2StatusPill.classList.add("status-warn");
+      }
+
+      // Area 3 – Electives
+      const a3 = REQUIREMENTS.areas.elective;
+      area3CreditsEl.textContent =
+        stats.electiveCredits.toFixed(1).replace(/\.0$/, "");
+      const remainingA3 =
+        Math.max(0, a3.minCredits - stats.electiveCredits);
+      area3RemainingEl.textContent =
+        `${remainingA3.toFixed(1).replace(/\.0$/, "")} remaining`;
+
+      if (stats.electiveCredits >= a3.minCredits) {
+        area3StatusPill.textContent = "Requirement met";
+        area3StatusPill.classList.remove("status-warn");
+        area3StatusPill.classList.add("status-ok");
+      } else {
+        area3StatusPill.textContent = "In progress";
+        area3StatusPill.classList.remove("status-ok");
+        area3StatusPill.classList.add("status-warn");
+      }
+    }
+
+    function shorthandSub(subarea) {
+      switch (subarea) {
+        case "historyCrit": return "His/Crit.";
+        case "coreProd": return "Prod.";
+        case "safety": return "Safety";
+        case "craft": return "Craft";
+        case "screenwriting": return "Writing";
+        case "expository": return "WTE";
+        case "humanities": return "Hum.";
+        case "socialSciSci": return "SS/Sci";
+        case "openGenEd": return "";
+        case "generalElective": return "";
+        default: return "";
+      }
+    }
+
+    function renderCourseTable() {
+      courseTableBody.innerHTML = "";
+      const sorted = [...courses].sort((a, b) => {
+        const sa = semesterOrderValue(a.semester);
+        const sb = semesterOrderValue(b.semester);
+        if (sa !== sb) return sb - sa;
+
+        const areaRank = (area) => {
+          if (area === "filmTv") return 1;
+          if (area === "genEd") return 2;
+          if (area === "elective") return 3;
+          return 4;
+        };
+        const ra = areaRank(a.area);
+        const rb = areaRank(b.area);
+        if (ra !== rb) return ra - rb;
+
+        const ca = Number(a.credits) || 0;
+        const cb = Number(b.credits) || 0;
+        if (ca !== cb) return cb - ca;
+
+        const saSub = a.subarea || "";
+        const sbSub = b.subarea || "";
+        if (saSub !== sbSub) return saSub.localeCompare(sbSub);
+
+        return a.name.localeCompare(b.name);
+      });
+
+      sorted.forEach(course => {
+        const tr = document.createElement("tr");
+
+        const tdName = document.createElement("td");
+        tdName.textContent = course.name;
+        tr.appendChild(tdName);
+
+        const tdCredits = document.createElement("td");
+        tdCredits.textContent =
+          Number(course.credits).toFixed(1).replace(/\.0$/, "");
+        tr.appendChild(tdCredits);
+
+        const tdSem = document.createElement("td");
+        tdSem.classList.add("col-semester");
+        const semSpan = document.createElement("span");
+        semSpan.className = "semester-pill";
+        semSpan.textContent = course.semester === "Other"
+          ? "Other / Summer"
+          : course.semester.replace(" - ", " ");
+
+        if (course.semester.startsWith("Freshman")) semSpan.classList.add("sem-y1");
+        else if (course.semester.startsWith("Sophomore")) semSpan.classList.add("sem-y2");
+        else if (course.semester.startsWith("Junior")) semSpan.classList.add("sem-y3");
+        else if (course.semester.startsWith("Senior")) semSpan.classList.add("sem-y4");
+        else semSpan.classList.add("sem-other");
+
+        if (course.semester.includes("Fall")) {
+          semSpan.classList.add("sem-fall");
+        } else if (course.semester.includes("Spring")) {
+          semSpan.classList.add("sem-spring");
+        }
+
+        tdSem.appendChild(semSpan);
+        tr.appendChild(tdSem);
+
+        const tdArea = document.createElement("td");
+        const tag = document.createElement("span");
+        tag.className = "tag";
+        if (course.area === "filmTv") {
+          tag.textContent = "Film/TV";
+          tag.classList.add("tag-film");
+        } else if (course.area === "genEd") {
+          tag.textContent = "Gen Ed";
+          tag.classList.add("tag-gen");
+        } else if (course.area === "elective") {
+          tag.textContent = "Elective";
+          tag.classList.add("tag-elec");
+        } else {
+          tag.textContent = "—";
+        }
+        tdArea.appendChild(tag);
+        tr.appendChild(tdArea);
+
+        const tdSub = document.createElement("td");
+        // Show the originally entered subcategory, even if the course was reallocated
+        const displaySubarea = course.originSubarea || course.subarea;
+        tdSub.textContent = shorthandSub(displaySubarea);
+        tr.appendChild(tdSub);
+
+        const tdStatus = document.createElement("td");
+        const statusLabel = document.createElement("span");
+        statusLabel.className = "small-text";
+        if (course.status === "completed") statusLabel.textContent = "Done";
+        else if (course.status === "in-progress") statusLabel.textContent = "In-prog";
+        else statusLabel.textContent = "Planned";
+        tdStatus.appendChild(statusLabel);
+        tr.appendChild(tdStatus);
+
+        const tdActions = document.createElement("td");
+        tdActions.classList.add("actions-cell");
+        const editBtn = document.createElement("button");
+        editBtn.textContent = "Edit";
+        editBtn.className = "btn-ghost";
+        editBtn.style.fontSize = "0.7rem";
+        editBtn.addEventListener("click", () => loadCourseIntoForm(course.id));
+
+        const delBtn = document.createElement("button");
+        delBtn.textContent = "✕";
+        delBtn.className = "btn-ghost";
+        delBtn.style.fontSize = "0.7rem";
+        delBtn.addEventListener("click", () => deleteCourse(course.id));
+
+        tdActions.appendChild(editBtn);
+        tdActions.appendChild(delBtn);
+        tr.appendChild(tdActions);
+
+        courseTableBody.appendChild(tr);
+      });
+
+      const count = courses.length;
+      if (count === 0) {
+        courseCountLabel.textContent = "No courses yet. Add your first above.";
+      } else if (count === 1) {
+        courseCountLabel.textContent = "1 course tracked";
+      } else {
+        courseCountLabel.textContent = `${count} courses tracked`;
+      }
+    }
+
+    function loadCourseIntoForm(id) {
+      const c = courses.find(c => c.id === id);
+      if (!c) return;
+
+      editingId = c.id;
+      courseNameEl.value = c.name;
+      courseCreditsEl.value = c.credits;
+      semesterEl.value = c.semester;
+      statusEl.value = c.status;
+      setAreaSelection(c.originArea || c.area); // show original choice in buttons
+      subareaEl.value = c.originSubarea || c.subarea || "";
+      saveLabelEl.textContent = "Update course";
+    }
+
+    function deleteCourse(id) {
+      if (!confirm("Remove this course from the tracker?")) return;
+      courses = courses.filter(c => c.id !== id);
+      reallocateGenEdAndElectives();
+      saveToStorage();
+      renderCourseTable();
+      renderSummary();
+      if (editingId === id) resetForm();
+    }
+
+    // ------------------ EVENT HANDLERS ------------------
+    areaToggleButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        const area = btn.dataset.area;
+        setAreaSelection(area);
+      });
+    });
+
+    areaEl.addEventListener("change", populateSubareas);
+
+    saveBtn.addEventListener("click", () => {
+      const name = courseNameEl.value.trim();
+      const credits = parseFloat(courseCreditsEl.value);
+      const semester = semesterEl.value;
+      const status = statusEl.value;
+      const area = areaEl.value;
+      const subarea = subareaEl.value;
+
+      if (!name || isNaN(credits) || credits <= 0 || !area) {
+        alert("Please fill in at least: course name, positive credits, and area.");
+        return;
+      }
+
+      const courseData = {
+        name,
+        credits,
+        semester,
+        status,
+        area,
+        subarea,
+        originArea: area,
+        originSubarea: subarea
+      };
+
+      if (editingId) {
+        courses = courses.map(c =>
+          c.id === editingId ? { ...c, ...courseData } : c
+        );
+      } else {
+        const id = Date.now().toString(36) + Math.random().toString(36).slice(2);
+        courses.push({ id, ...courseData });
+      }
+
+      reallocateGenEdAndElectives();
+      saveToStorage();
+      renderCourseTable();
+      renderSummary();
+      resetForm();
+    });
+
+    clearFormBtn.addEventListener("click", clearFormAll);
+
+    resetAllBtn.addEventListener("click", () => {
+      if (!confirm("This will erase all courses from this tracker. Continue?")) return;
+      courses = [];
+      saveToStorage();
+      renderCourseTable();
+      renderSummary();
+      clearFormAll();
+    });
+
+    // ------------------ INITIALIZE ------------------
+    function init() {
+      courses = loadFromStorage();
+
+      // Backfill originArea/originSubarea for old data
+      courses = courses.map(c => ({
+        ...c,
+        originArea: c.originArea || c.area,
+        originSubarea: c.originSubarea || c.subarea
+      }));
+
+      reallocateGenEdAndElectives();
+      saveToStorage();
+
+      populateSubareas();
+      renderCourseTable();
+      renderSummary();
+    }
+
+    init();
+  </script>
+</body>
+</html>
